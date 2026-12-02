@@ -1,0 +1,12 @@
+{
+  "name": "@uuidna/chromobius",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "chromobius adapter for https://qpu.uuidna.com/api/mcp",
+  "scripts": {
+    "test": "node --test tests/adapter.test.ts",
+    "test:native": "PYTHONPATH=src python3 -m unittest discover -s tests -v",
+    "test:all": "npm run test:native && npm test"
+  }
+}
