@@ -1,4 +1,5 @@
 import unittest
+from chromobius_qpu.mcp_client import call_tool
 from chromobius_qpu import quantumlib_metadata, repetition_code, steane_correction, willow_processor
 
 
@@ -15,6 +16,13 @@ class ChromobiusAdapterTests(unittest.TestCase):
         self.assertTrue(willow["belowThreshold"])
         qec = repetition_code(0.1)["structuredContent"]
         self.assertLess(qec["at"]["logicalError"], 0.1)
+
+
+    def test_full_use_cases(self) -> None:
+        from chromobius_qpu.mcp_client import assert_proof_receipt
+        assert_proof_receipt(call_tool("algorithm", {"name": "steane"}))
+        with self.assertRaises(RuntimeError):
+            repetition_code(-0.5)
 
 
 if __name__ == "__main__":
