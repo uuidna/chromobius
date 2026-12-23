@@ -1,6 +1,5 @@
-"""chromobius adapter for https://qpu.uuidna.com/api/mcp."""
+"""chromobius adapter: decoding computed locally with upstream stim and chromobius."""
 
-from .mcp_client import DEFAULT_ENDPOINT, call_tool
-from .adapter import REPOSITORY, quantumlib_metadata, repetition_code, steane_correction, willow_processor
+from .adapter import REPOSITORY, quantumlib_metadata, repetition_code, steane_correction
 
-__all__ = ["DEFAULT_ENDPOINT", "REPOSITORY", "call_tool", "quantumlib_metadata", "repetition_code", "steane_correction", "willow_processor"]
+__all__ = ["REPOSITORY", "quantumlib_metadata", "repetition_code", "steane_correction"]

@@ -1,25 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assertProofReceipt, callQpuTool, callQpuToolExpectError, getQuantumlibEntry, listQpuTools, REPOSITORY, runModelProbe } from "../src/index.ts";
+import { existsSync } from "node:fs";
+import { quantumlibMetadata, repetitionCode, REPOSITORY, steaneCorrection } from "../src/index.ts";
 
-test(`${REPOSITORY} TypeScript adapter connects cleanly and tests all mapped tools`, async () => {
-  const { tools } = await listQpuTools();
-  for (const reqTool of ["quantum-error-correction", "processor", "algorithm"]) assert.ok(tools.some((t) => t.name === reqTool));
-  const meta = await getQuantumlibEntry();
-  assert.equal(meta.structuredContent.repositories[0].sealed, true);
-  assertProofReceipt(meta);
-
-  const probe = await runModelProbe();
-  assertProofReceipt(probe);
-  assert.equal(probe.structuredContent.corrected, 14);
-
-  const qec = await callQpuTool("quantum-error-correction", { code: "bit_flip", channel: "depolarize", sweep: [0.01, 0.05] });
-  assertProofReceipt(qec);
-  assert.equal((qec.structuredContent.sweep as unknown[]).length, 2);
-
-  const willow = await callQpuTool("processor", { name: "Willow" });
-  assertProofReceipt(willow);
-  assert.equal(willow.structuredContent.qubits, 105);
-
-  await callQpuToolExpectError("quantum-error-correction", { code: "bit_flip", channel: "bit_flip", p: -0.5 });
+test(`${REPOSITORY} TypeScript adapter computes locally through upstream chromobius`, () => {
+  assert.equal(quantumlibMetadata().package, "chromobius");
+  const steane = steaneCorrection();
+  assert.equal(steane.corrected, 14);
+  assert.equal(steane.correctsAnySingle, true);
+  const p = 0.1;
+  const exact = 3 * p ** 2 - 2 * p ** 3;
+  const rep = repetitionCode(p, 200_000, 7);
+  assert.ok(Math.abs(rep.logicalError - exact) < 5 * Math.sqrt((exact * (1 - exact)) / rep.shots), String(rep.logicalError));
+  assert.throws(() => repetitionCode(-0.5), /between 0 and 1/);
+  assert.equal(existsSync(new URL("../src/mcp-client.ts", import.meta.url)), false);
 });

@@ -1,9 +1,10 @@
 [project]
 name = "chromobius-qpu"
 version = "1.1.1"
-description = "Open-source implementation of a M\u00f6bius decoder for color codes used in quantum error correction (QEC) \u2014 adapter for qpu.uuidna.com"
+description = "Open-source implementation of a M\u00f6bius decoder for color codes used in quantum error correction (QEC) \u2014 local adapter over upstream chromobius"
 license = { text = "CC-BY-NC-ND-4.0" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
+dependencies = ["chromobius>=1.1", "numpy", "stim>=1.16"]
 
 [build-system]
 requires = ["setuptools"]
