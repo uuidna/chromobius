@@ -14,3 +14,7 @@ Open-source implementation of a Möbius decoder for color codes used in quantum 
 npm run test:native   # PYTHONPATH=src python3 -m unittest discover -s tests -v
 npm test              # node --test tests/adapter.test.ts
 ```
+
+## Licence
+
+CC-BY-NC-ND-4.0, the licence of the qpu service ([LICENSE](LICENSE)).
